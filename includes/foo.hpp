@@ -1,3 +1,0 @@
-#pragma onnce
-
-void foo();

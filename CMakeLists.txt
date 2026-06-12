@@ -22,7 +22,6 @@ target_compile_features(DVDScreensaver PRIVATE cxx_std_17)
 target_sources(DVDScreensaver
   PRIVATE
     src/main.cpp
-    src/foo.cpp
 )
 
 # Tell the compiler where to look for header files like "foo.hpp".

@@ -1,5 +1,3 @@
-// #include "iostream"
-// #include "foo.hpp"
 #include "raylib.h"
 
 int main() {
