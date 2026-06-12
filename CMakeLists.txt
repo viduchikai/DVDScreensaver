@@ -1,54 +1,50 @@
-# Require at least CMake 3.23 to configure this project.
 cmake_minimum_required(VERSION 3.23)
 
-# Define the project name and tell CMake this project uses both C and C++.
-# C is needed because raylib itself is written in C, while our app is C++.
+# CHANGE: project name for each new project.
+# KEEP: LANGUAGES C CXX when building raylib from source.
 project(DVDScreensaver LANGUAGES C CXX)
 
-# Generate compile_commands.json.
-# Many IDEs and language servers use this file for include paths,
-# autocomplete, go-to-definition, and error checking.
+# Usually keep this enabled for editor tooling support.
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Create an executable target named DVDScreensaver.
-# Think of a target as "something CMake builds".
-add_executable(DVDScreensaver)
+# ${PROJECT_NAME} makes reuse easier after renaming the project above.
+add_executable(${PROJECT_NAME})
 
-# Require C++17 for your app code.
-target_compile_features(DVDScreensaver PRIVATE cxx_std_17)
+# By default, the final executable file usually uses the target name.
+# If you want the built executable file to be named something else like:
+#   app.exe
+#   main.exe
+# while still keeping the internal CMake target name unchanged,
+# uncomment and edit the line below:
+# set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME <your_executable_name>)
 
-# Add the .cpp files that will be compiled into the executable.
-# PRIVATE means these source files belong only to this target.
-target_sources(DVDScreensaver
+# CHANGE only if your new project needs a different C++ standard.
+target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)
+set_target_properties(${PROJECT_NAME} PROPERTIES CXX_EXTENSIONS OFF)
+
+# CHANGE: list your project's .cpp files here.
+target_sources(${PROJECT_NAME}
   PRIVATE
     src/main.cpp
     src/Screensaver.cpp
 )
 
-# Tell the compiler where to look for header files like "foo.hpp".
-# Since foo.hpp is inside the "includes" folder, this lets you write:
-#   #include "foo.hpp"
-# instead of:
-#   #include "includes/foo.hpp"
-#
-# PRIVATE means this include path is used only for this target.
-target_include_directories(DVDScreensaver
+# KEEP if your headers are in "includes/".
+# CHANGE if your include folder name/path changes.
+target_include_directories(${PROJECT_NAME}
   PRIVATE
     includes
 )
 
-# Tell raylib not to build optional examples and games.
-# Our vendored raylib copy does not include those folders.
+# Usually keep these disabled for vendored raylib.
 set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(BUILD_GAMES OFF CACHE BOOL "" FORCE)
 
-# Add raylib as a subdirectory dependency.
-# This makes CMake read raylib's own CMakeLists.txt and create the raylib target.
+# KEEP if raylib stays in third-party/raylib-src.
 add_subdirectory(third-party/raylib-src)
 
-# Link raylib with your executable.
-# This tells CMake that DVDScreensaver depends on raylib.
-target_link_libraries(DVDScreensaver
+# KEEP raylib for all raylib-based projects.
+target_link_libraries(${PROJECT_NAME}
   PRIVATE
     raylib
 )
