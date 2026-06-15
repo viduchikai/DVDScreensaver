@@ -2,17 +2,17 @@
 #include "raylib.h"
 
 Screensaver::Screensaver():
-    // screenWidth(800),
-    // screenHeight(450),
-    screenWidth(0),
-    screenHeight(0),
+    // screenWidth(1600),	// not for fullscreen
+    // screenHeight(900),	// not for fullscreen
+    screenWidth(0),		// for fullscreen
+    screenHeight(0),	// for fullscreen
     title("DVD Screensaver"),
     dvdLogo{},
     logoPosition{100.0f, 100.0f},
     logoVelocity{6.0f, 4.0f},
     logoColor(RED)
 {
-    SetConfigFlags(FLAG_FULLSCREEN_MODE);
+    SetConfigFlags(FLAG_FULLSCREEN_MODE);	// for fullscreen
     InitWindow(screenWidth, screenHeight, title);
     SetTargetFPS(60);
 

@@ -20,6 +20,9 @@ This setup makes the project easier to study, rebuild, and move across environme
 - CMake-based build setup
 - Vendored raylib source under `third-party/raylib-src`
 
+## Demo GIF
+![DVDScreensaver Gif](./assets/images/DVDScreensaver.gif)
+
 ## How would I use this repo as a template?
 
 I would make sure that my project structure is as below:
